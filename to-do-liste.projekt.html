@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Meine Aufgabenliste fürs Schulprojekt</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      padding: 20px;
+    }
+    #todo-container {
+      max-width: 400px;
+      margin: auto;
+      background-color: #fff;
+      padding: 15px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      padding: 8px;
+      margin-top: 5px;
+      background-color: #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+    button {
+      margin-left: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="todo-container">
+    <h2>Meine To-Do Liste</h2>
+    <!-- Diese Liste habe ich selbst gebaut, um JavaScript ein bisschen zu üben -->
+    <input type="text" id="taskInput" placeholder="Was steht an?">
+    <button onclick="addTask()">Hinzufügen</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const taskText = input.value.trim();
+      if (taskText === "") return;
+
+      const li = document.createElement("li");
+      li.textContent = taskText;
+
+      const doneBtn = document.createElement("button");
+      doneBtn.textContent = "✓";
+      doneBtn.onclick = function () {
+        li.classList.toggle("done");
+      };
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "✗";
+      deleteBtn.onclick = function () {
+        li.remove();
+      };
+
+      li.appendChild(doneBtn);
+      li.appendChild(deleteBtn);
+
+      document.getElementById("taskList").appendChild(li);
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
